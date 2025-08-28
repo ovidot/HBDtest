@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reasons Why I Love You 💕</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+      transition: background 1s ease-in-out;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.173); /* soften images so text is readable */
+      z-index: 1;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+      max-width: 600px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #d6336c;
+    }
+
+    button {
+      background: #d6336c;
+      border: none;
+      color: white;
+      padding: 15px 25px;
+      margin-top: 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #a61e4d;
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      color: rgba(255, 0, 100, 0.7);
+      font-size: 20px;
+      animation: floatUp linear forwards;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="container">
+    <h1 id="title">My Love 💖</h1>
+    <p id="message">Here are some reasons why I love you...</p>
+    <button onclick="nextPage()">Next ➡</button>
+  </div>
+
+  <script>
+    const pages = [
+      {
+        title: "Reason 1 💖", 
+        msg: "You light up my world in ways I can’t explain.", 
+        bgImage: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1500&q=80"
+      },
+      {
+        title: "Reason 2 🌹", 
+        msg: "Your smile makes everything better.", 
+        bgImage: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1500&q=80"
+      },
+      {
+        title: "Reason 3 ✨", 
+        msg: "You’re my safe space and my adventure all at once.", 
+        bgImage: "https://images.unsplash.com/photo-1517841905240-72b1e871f6f1?auto=format&fit=crop&w=1500&q=80"
+      },
+      {
+        title: "Reason 4 💕", 
+        msg: "You make me laugh even when I don’t want to smile.", 
+        bgImage: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1500&q=80"
+      },
+      {
+        title: "Shall I Continue? 😉", 
+        msg: "Yes or no?", 
+        bgImage: "https://images.unsplash.com/photo-1472653816316-3ad6f10a6592?auto=format&fit=crop&w=1500&q=80"
+      },
+      {
+        title: "Do You Love Me? ❤", 
+        msg: "Note: I dare you to pick no.", 
+        bgImage: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1500&q=80"
+      },
+      {
+        title: "Caught You! 😏", 
+        msg: "Of course you love me. And I love you more.", 
+        bgImage: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=1500&q=80"
+      },
+      {
+        title: "Forever Us ✨", 
+        msg: "This is only the beginning… Happy Birthday Baby 🎂💝", 
+        bgImage: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1500&q=80"
+      }
+    ];
+
+  let current = -1; // start at -1 so intro page shows first
+
+function updatePage() {
+  const page = pages[current];
+  document.getElementById("title").innerText = page.title;
+  document.getElementById("message").innerText = page.msg;
+  document.body.style.backgroundImage = `url('${page.bgImage}')`;
+
+  if (current === 4) { // Shall I Continue?
+    document.querySelector("button").innerText = "Yes ✅";
+  } else if (current === 5) { // Do You Love Me?
+    document.querySelector("button").innerText = "No ❌";
+    document.querySelector("button").onclick = forceYes;
+  } else if (current < pages.length - 1) {
+    document.querySelector("button").innerText = "Next ➡";
+    document.querySelector("button").onclick = nextPage;
+  } else {
+    document.querySelector("button").style.display = "none";
+  }
+}
+
+function nextPage() {
+  current++;
+  if (current < pages.length) {
+    updatePage();
+  }
+}
+
+function forceYes() {
+  current = 6;
+  updatePage();
+}
+
+
+
+    // Initialize first page
+    updatePage();
+
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "❤";
+      document.body.appendChild(heart);
+
+      // Random size, position, and animation duration
+      const size = Math.random() * 20 + 15; // 15px - 35px
+      heart.style.fontSize = size + "px";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "0px";
+
+      const duration = Math.random() * 3 + 3; // 3s - 6s
+      heart.style.animationDuration = duration + "s";
+
+      // Remove heart after animation
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
+    }
+
+    // Generate hearts every 500ms
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
