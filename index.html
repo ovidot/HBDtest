@@ -93,77 +93,79 @@
       {
         title: "Reason 1 💖", 
         msg: "You light up my world in ways I can’t explain.", 
-        bgImage: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1500&q=80"
+        bgImage:"images/1.jpg"
       },
       {
         title: "Reason 2 🌹", 
         msg: "Your smile makes everything better.", 
-        bgImage: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1500&q=80"
+        bgImage: "images/3.jpg"
       },
       {
         title: "Reason 3 ✨", 
         msg: "You’re my safe space and my adventure all at once.", 
-        bgImage: "https://images.unsplash.com/photo-1517841905240-72b1e871f6f1?auto=format&fit=crop&w=1500&q=80"
+        bgImage:"images/2.jpg"
       },
       {
         title: "Reason 4 💕", 
         msg: "You make me laugh even when I don’t want to smile.", 
-        bgImage: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1500&q=80"
+        bgImage: "images/8.jpg"
       },
       {
         title: "Shall I Continue? 😉", 
         msg: "Yes or no?", 
-        bgImage: "https://images.unsplash.com/photo-1472653816316-3ad6f10a6592?auto=format&fit=crop&w=1500&q=80"
+        bgImage: "images/9.jpg"
       },
       {
         title: "Do You Love Me? ❤", 
         msg: "Note: I dare you to pick no.", 
-        bgImage: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1500&q=80"
+        bgImage:"images/10.jpg"
       },
       {
         title: "Caught You! 😏", 
         msg: "Of course you love me. And I love you more.", 
-        bgImage: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=1500&q=80"
+        bgImage:"images/5.jpg"
       },
       {
         title: "Forever Us ✨", 
         msg: "This is only the beginning… Happy Birthday Baby 🎂💝", 
-        bgImage: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1500&q=80"
+        bgImage: "images/7.jpg"
       }
     ];
 
-    let current = 0;
+  let current = -1; // start at -1 so intro page shows first
 
-    function updatePage() {
-      const page = pages[current];
-      document.getElementById("title").innerText = page.title;
-      document.getElementById("message").innerText = page.msg;
-      document.body.style.backgroundImage = `url('${page.bgImage}')`;
+function updatePage() {
+  const page = pages[current];
+  document.getElementById("title").innerText = page.title;
+  document.getElementById("message").innerText = page.msg;
+  document.body.style.backgroundImage = `url('${page.bgImage}')`;
 
-      if (current === 4) { // Shall I Continue?
-        document.querySelector("button").innerText = "Yes ✅";
-      } else if (current === 5) { // Do You Love Me?
-        document.querySelector("button").innerText = "No ❌";
-        document.querySelector("button").onclick = forceYes;
-      } else if (current < pages.length - 1) {
-        document.querySelector("button").innerText = "Next ➡";
-        document.querySelector("button").onclick = nextPage;
-      } else {
-        document.querySelector("button").style.display = "none";
-      }
-    }
+  if (current === 4) { // Shall I Continue?
+    document.querySelector("button").innerText = "Yes ✅";
+  } else if (current === 5) { // Do You Love Me?
+    document.querySelector("button").innerText = "No ❌";
+    document.querySelector("button").onclick = forceYes;
+  } else if (current < pages.length - 1) {
+    document.querySelector("button").innerText = "Next ➡";
+    document.querySelector("button").onclick = nextPage;
+  } else {
+    document.querySelector("button").style.display = "none";
+  }
+}
 
-    function nextPage() {
-      current++;
-      if (current < pages.length) {
-        updatePage();
-      }
-    }
+function nextPage() {
+  current++;
+  if (current < pages.length) {
+    updatePage();
+  }
+}
 
-    function forceYes() {
-      current = 7;
-      updatePage();
-    }
+function forceYes() {
+  current = 6;
+  updatePage();
+}
+
+
 
     // Initialize first page
     updatePage();
